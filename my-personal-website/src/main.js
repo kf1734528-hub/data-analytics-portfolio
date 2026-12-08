@@ -379,7 +379,7 @@ document.querySelector('#app').innerHTML = `
     <section class="hero" aria-label="个人简介">
       <p class="hero-intro">用统计建模与数据可视化，<br>把复杂数据变成清晰决策。 <button type="button" class="more" data-open-about aria-haspopup="dialog">[more]</button></p>
       <p class="hero-education">应用统计硕士 · 中国地质大学（武汉）<br>Data Analytics · Business · GIS</p>
-      <h1 aria-label="陈柯夫"><span>陈</span><span>柯夫</span></h1>
+      <h1 class="hero-word" aria-label="陈柯夫 · Statistics">Statistics</h1>
       <div class="badge-stage">
         <div class="badge-rig" role="img" tabindex="0" aria-label="陈柯夫的交互胸卡。拖动可移动。">
           <span class="badge-shadow" aria-hidden="true"></span>
@@ -784,6 +784,22 @@ function setupAbout() {
   dialog.querySelector('.about-close').addEventListener('pointerdown', (event) => event.stopPropagation());
 }
 
+function setupHeroWord() {
+  const word = document.querySelector('.hero-word');
+  if (!word) return;
+  const fit = () => {
+    if (mobileQuery.matches) return;
+    const target = window.innerWidth * 0.94;
+    word.style.fontSize = '100px';
+    const measured = word.getBoundingClientRect().width;
+    if (measured > 0) word.style.fontSize = `${(100 * target / measured).toFixed(2)}px`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit);
+}
+
+setupHeroWord();
 setupBadge();
 setupMobileLanyard();
 setupProjects();

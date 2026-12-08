@@ -23,7 +23,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline-offset:4px
 .hero-education{right:var(--page-gutter);text-align:right}
 .more{pointer-events:auto;color:#8a8792;font:inherit;text-underline-offset:3px;cursor:pointer;background:transparent;border:0;padding:0;text-decoration:underline;text-decoration-thickness:1px;transition:color .15s}
 .more:hover{color:#080808}
-.hero h1{letter-spacing:.14em;white-space:nowrap;font-size:clamp(130px,24vw,360px);line-height:1;position:absolute;bottom:2.2vw;left:50%;transform:translateX(-50%)}
+.hero h1{font-family:Kyoto,Georgia,serif;font-weight:400;letter-spacing:-.035em;white-space:nowrap;font-size:17vw;line-height:.86;position:absolute;bottom:2.6vw;left:50%;transform:translateX(-50%);margin:0}
 .badge-stage{z-index:2;position:absolute;inset:0;perspective:1200px;pointer-events:none}
 .badge-canvas{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:auto;touch-action:none;opacity:0}
 .badge-stage[data-renderer="webgl"] .badge-canvas{opacity:1}
