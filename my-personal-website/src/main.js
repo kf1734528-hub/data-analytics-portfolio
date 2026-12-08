@@ -8,8 +8,10 @@ const projects = [
     name: '项目经历',
     date: '2024.06 — 2026.12',
     description: '覆盖电商全链路经营与可解释机器学习、武汉轨道交通与住宅价格实证研究，以及矿产规划空间数据治理三个核心项目。',
+    hint: '点击进入查看详情，内含 3 份完整交互项目报告 →',
+    mobileCta: '查看详情与完整项目报告',
     previews: ['Olist 电商全链路分析', '武汉轨交与房价研究', '河池矿业空间治理'],
-    previewCaptions: ['MySQL · K-Means · SHAP · ROI', '1,071 小区 · OLS · R²=0.757', 'ArcMap · Python · 230+ 区块'],
+    previewCaptions: ['含完整交互报告 · MySQL · SHAP', '含实证报告 · OLS · R²=0.757', '含治理报告 · ArcMap · 230+ 区块'],
     detail: `
       <p class="detail-lead">坚持从数据质量治理与统计口径出发，串联 SQL、Python、地理空间分析与可解释机器学习，输出可复核、可落地的分析结论。</p>
       <section>
@@ -70,6 +72,8 @@ const projects = [
     name: '教育经历',
     date: '2022.09 — 至今',
     description: '中国地质大学（武汉）应用统计推免硕士，管理科学与工程本科专业排名 6/37，具备扎实的数理统计与多语言分析能力。',
+    hint: '点击查看课程体系与完整技术栈 →',
+    mobileCta: '查看教育与技术栈详情',
     previews: ['应用统计 · 硕士', '管理科学与工程 · 本科', '技术栈与数理训练'],
     previewCaptions: ['2026.09 — 至今 · 推免保研', 'GPA 3.37/4 · 排名 6/37', 'Python · SQL · R · GIS'],
     detail: `
@@ -107,6 +111,8 @@ const projects = [
     name: '实习与竞赛',
     date: '2023 — 2026',
     description: '政府住建部门数据分析实习经历，叠加华为杯研赛队长、美赛、华数杯国三与全国大学生数学竞赛国二等多项建模荣誉。',
+    hint: '点击查看实习成果与数模获奖详情 →',
+    mobileCta: '查看实习与竞赛详情',
     previews: ['个旧市住建局 · 实习', '华为杯研赛 · 队长', '美赛 & 华数杯 · 获奖'],
     previewCaptions: ['2024.07 — 2024.08 · 统计归因', '整数规划 · 无人机协同调度', 'XGBoost · DID · 全国三等奖'],
     detail: `
@@ -337,6 +343,7 @@ const projectRows = projects.map((project, index) => {
         <h2>${project.name}</h2>
         <p>${project.description}</p>
         <p class="date">${project.date}</p>
+        <p class="row-hint">${project.hint || '点击查看完整详情 →'}</p>
       </div>
       <div class="project-previews" aria-hidden="true">${previews}</div>
     </button>
@@ -345,7 +352,7 @@ const projectRows = projects.map((project, index) => {
       <div class="mobile-strip">${slides}</div>
       <div class="mobile-dots" aria-hidden="true">${dots}</div>
       <p class="mobile-description">${project.description}</p>
-      <button type="button" class="read-case" data-detail="${index}">查看完整详情 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="read-case" data-detail="${index}">${project.mobileCta || '查看完整详情'} <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </article>`;
 }).join('');
 
