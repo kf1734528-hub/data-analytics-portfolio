@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>武汉市轨道交通可达性对住宅价格的影响研究 | Executive Report</title>
+<style>
+:root{
+  --h1:#0b2538; --h2:#0f766e;
+  --accent:#0f766e; --accent2:#2dd4bf;
+  --bg:#f4f8f9; --card:#ffffff; --ink:#10222d; --muted:#5c707d;
+  --line:#d7e5e8; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Inter","Segoe UI",system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.page{max-width:1180px;margin:0 auto;padding:28px 28px 48px}
+.hero{background:linear-gradient(120deg,var(--h1),var(--h2));color:#fff;border-radius:20px;padding:34px 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.3),transparent 70%);pointer-events:none}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:18px;position:relative;z-index:1}
+.logo{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;border:1px solid rgba(255,255,255,.25)}
+.brand small{opacity:.8;letter-spacing:.16em;text-transform:uppercase;font-size:11px;display:block}
+.brand strong{font-size:15px}
+.hero h1{font-size:31px;letter-spacing:-.5px;margin-bottom:10px;position:relative;z-index:1}
+.hero .lead{font-size:14px;opacity:.92;max-width:860px;margin-bottom:14px;position:relative;z-index:1}
+.hero .meta{display:flex;gap:24px;opacity:.88;font-size:13px;position:relative;z-index:1;flex-wrap:wrap}
+
+.nav-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:7px;margin:18px 0 22px;box-shadow:0 2px 10px rgba(15,118,110,.07);
+  position:sticky;top:12px;z-index:100;
+}
+.nav-pills{display:flex;gap:4px;flex-wrap:wrap}
+.nav-btn{border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:10px;cursor:pointer;transition:all .15s}
+.nav-btn:hover{background:var(--bg);color:var(--ink)}
+.nav-btn.active{background:linear-gradient(120deg,var(--h1),var(--h2));color:#fff}
+.nav-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ghost-link{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;font-family:inherit}
+.ghost-link:hover{color:var(--h2);border-color:#99d5cf}
+
+.view{display:none}
+.view.active{display:block;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:0 2px 10px rgba(15,118,110,.06)}
+.kpi .lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;font-weight:600}
+.kpi .val{font-size:27px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:var(--h1)}
+.kpi .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:6px;font-size:12px;color:var(--muted)}
+.pill{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill.good{background:rgba(15,118,110,.12);color:#0f766e}
+.pill.up{background:rgba(11,37,56,.1);color:#0b2538}
+.pill.warn{background:rgba(217,119,6,.12);color:#b45309}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.sp{margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 2px 10px rgba(15,118,110,.06)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.card h3{font-size:15.5px;font-weight:700;margin-bottom:4px;color:var(--h1)}
+.card .sub{font-size:12.5px;color:var(--muted)}
+
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:15px}
+.step b{display:inline-block;color:var(--h2);font-size:12px;letter-spacing:.1em;margin-bottom:6px}
+.step h4{font-size:14px;margin-bottom:6px;color:var(--h1)}
+.step p{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+.hl{list-style:none;display:flex;flex-direction:column;gap:11px;margin-top:10px}
+.hl li{display:flex;gap:10px;font-size:13.3px;align-items:flex-start;line-height:1.55}
+.hl .ico{flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;margin-top:1px}
+.hl.win .ico{background:#0f766e}.hl.risk .ico{background:#b45309}
+
+.formula{background:#f0f6f7;border-left:4px solid var(--h2);border-radius:10px;padding:14px 18px;font-family:"Cambria Math",Georgia,serif;font-size:15px;color:var(--h1);margin:14px 0;overflow-x:auto}
+.note{background:#eef6f5;border-left:4px solid var(--h2);border-radius:10px;padding:12px 16px;font-size:13px;color:#2b464d;margin-top:14px}
+
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:10px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f7fbfb}
+.num{text-align:right}
+.sig{font-weight:700;color:var(--h2);text-align:center}
+.t-pos{color:#0f766e;font-weight:700}
+.t-neg{color:#b91c1c;font-weight:700}
+
+.fig-box{cursor:zoom-in;text-align:center;padding:6px 0}
+.fig-box img{max-width:100%;max-height:480px;height:auto;border-radius:10px;border:1px solid var(--line);display:inline-block}
+.zoom-btn{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.zoom-btn:hover{color:var(--h2);border-color:#99d5cf}
+
+#lb{display:none;position:fixed;inset:0;z-index:1000;background:rgba(11,37,56,.92);padding:24px;flex-direction:column;align-items:center;justify-content:center}
+#lb.open{display:flex}
+#lb-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1180px;margin-bottom:12px;color:#fff}
+#lb-bar button{border:none;background:rgba(255,255,255,.16);color:#fff;padding:6px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+#lb img{max-width:94vw;max-height:80vh;background:#fff;border-radius:10px;padding:8px}
+#lb-cap{color:rgba(255,255,255,.85);font-size:13px;margin-top:10px;max-width:960px;text-align:center}
+
+footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:12px;flex-wrap:wrap;gap:8px}
+@media(max-width:920px){.kpis,.grid,.workflow{grid-template-columns:1fr}}
+@media print{.nav-strip,.zoom-btn{display:none !important}body{background:#fff}.view{display:block !important;margin-bottom:20px}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="brand">
+      <div class="logo">WH</div>
+      <div>
+        <small>Urban Spatial Econometrics · Hedonic Pricing Readout</small>
+        <strong>武汉市轨道交通可达性与二手房价格实证报告</strong>
+      </div>
+    </div>
+    <h1>武汉市轨道交通可达性对住宅价格的影响研究</h1>
+    <div class="lead">基于武汉市 1,071 个住宅小区与高德地图地铁 POI 数据，构建 OLS 特征价格模型（HC0 稳健标准误 + VIF 诊断）并开展 KNN / IDW 残差 Moran's I 空间相关性检验，剥离区位与社区结构混淆，识别“最近接入距离”与“缓冲区站点计数”的价格解释力差异。</div>
+    <div class="meta">
+      <span>作者：陈柯夫 · 中国地质大学（武汉）</span>
+      <span>有效样本：1,071 个武汉住宅小区</span>
+      <span>核心方法：Python · GeoPandas · OLS (HC0) · Moran's I · GIS</span>
+    </div>
+  </header>
+
+  <nav class="nav-strip">
+    <div class="nav-pills">
+      <button class="nav-btn active" data-view="overview" onclick="switchView('overview')">研究总览</button>
+      <button class="nav-btn" data-view="spatial" onclick="switchView('spatial')">01 数据与空间分布</button>
+      <button class="nav-btn" data-view="ols" onclick="switchView('ols')">02 基准 OLS 回归</button>
+      <button class="nav-btn" data-view="diag" onclick="switchView('diag')">03 空间诊断与边界</button>
+    </div>
+    <div class="nav-actions">
+      <a class="ghost-link" href="../../">← 返回陈柯夫主页</a>
+      <button type="button" class="ghost-link" onclick="window.print()">打印 / PDF</button>
+    </div>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <main id="view-overview" class="view active">
+    <section class="kpis">
+      <div class="kpi">
+        <div class="lbl">住宅小区实证样本</div>
+        <div class="val">1,071 个</div>
+        <div class="row"><span>2024 年武汉二手房小区</span><span class="pill up">去重清洗</span></div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">OLS 特征价格模型 R²</div>
+        <div class="val">0.7526</div>
+        <div class="row"><span>论文完整口径 R² = 0.757</span><span class="pill good">HC0 稳健</span></div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">最近地铁站距离系数</div>
+        <div class="val">-0.0433</div>
+        <div class="row"><span>t = -3.5838 · 1% 显著</span><span class="pill good">p &lt; 0.01</span></div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">KNN 残差 Moran's I</div>
+        <div class="val">0.0233</div>
+        <div class="row"><span>999 次置换 p = 0.027</span><span class="pill warn">弱空间相关</span></div>
+      </div>
+    </section>
+
+    <section class="card sp">
+      <div class="card-head">
+        <div>
+          <h3>四阶段实证数据处理与建模链路</h3>
+          <div class="sub">从多源抓取清洗、米制投影空间计算到特征价格估计与空间诊断</div>
+        </div>
+      </div>
+      <div class="workflow">
+        <div class="step"><b>01 · 清洗与去重</b><h4>多源字段标准化</h4><p>识别 CSV 编码与分隔符，解析单价、竣工年份、物业费与容积率，按“小区名 + 地址”去重并执行物业费 IQR 截尾。</p></div>
+        <div class="step"><b>02 · 空间质量核查</b><h4>坐标校验与投影</h4><p>修正潜在经纬度互换，核查武汉市边界范围，并统一转换至米制平面投影坐标系用于精确测距。</p></div>
+        <div class="step"><b>03 · POI 特征构建</b><h4>双维可达性指标</h4><p>对齐高德地图地铁站与出入口 POI，分别构建 500/1000/2000 米缓冲区计数及 log1p 最近接入距离指标。</p></div>
+        <div class="step"><b>04 · 计量与诊断</b><h4>OLS + 空间检验</h4><p>建立控制地区/商圈虚拟变量的 OLS 模型（HC0 稳健标准误 + VIF），并对残差运行 KNN/IDW Moran's I 检验。</p></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Key Findings · 核心实证发现</h3>
+        <div class="sub">控制社区属性、地区与商圈差异后的稳健关系</div>
+        <ul class="hl win">
+          <li><span class="ico">✓</span><div><strong>最近接入距离显著优于节点数量：</strong>到最近地铁站的对数距离标准化系数为 <strong>-0.0433***</strong>（p &lt; 0.01），而 500/1000/2000m 缓冲区内的站点与出入口计数均未呈现稳定显著性。</div></li>
+          <li><span class="ico">✓</span><div><strong>社区品质是核心定价锚点：</strong>截尾后物业费（+0.1243***）、产权年限（+0.0715***）、绿化率（+0.0444***）、竣工年份（+0.0371**）正向关联房价，容积率（-0.0387***）呈显著负向关联。</div></li>
+          <li><span class="ico">✓</span><div><strong>区位结构不可剥离：</strong>纳入地区与商圈虚拟变量后模型 R² 跃升至 0.75+，说明轨道交通溢价必须放在城市空间结构与商圈成熟度框架下理解。</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Limitations &amp; Rigor · 方法边界与审慎取舍</h3>
+        <div class="sub">坚持不夸大因果外推、不盲从数值不稳定的复杂模型</div>
+        <ul class="hl risk">
+          <li><span class="ico">!</span><div><strong>相关性而非因果识别：</strong>横截面特征价格模型识别的是条件相关性；严格因果识别需结合地铁开通时间面板数据与双重差分法（DID）。</div></li>
+          <li><span class="ico">!</span><div><strong>主动舍弃不稳定的 SAR / SEM：</strong>残差 Moran's I 虽显著但数值微弱（0.0233 / 0.0078），高维地区与商圈虚拟变量和空间权重存在识别冲突，导致 SAR/SEM 参数不稳定，故保留 OLS+HC0 为主模型。</div></li>
+          <li><span class="ico">!</span><div><strong>数据脱敏公开原则：</strong>原始平台数据、具体地址、精确坐标与历史 API 凭据均不随作品集公开，仅展示聚合统计量与脱敏图表。</div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>研究思路与技术路线图</h3>
+          <div class="sub">从问题提出、特征价格理论、数据处理到 OLS 回归与空间自相关诊断的完整框架</div>
+        </div>
+        <button class="zoom-btn" onclick="openLb('assets/wuhan-research-route.png','研究思路与技术路线图')">放大查看</button>
+      </div>
+      <div class="fig-box" onclick="openLb('assets/wuhan-research-route.png','研究思路与技术路线图')">
+        <img src="assets/wuhan-research-route.png" alt="武汉市轨道交通可达性与二手房价格研究思路与技术路线图"/>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODULE 01 -->
+  <main id="view-spatial" class="view">
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>武汉市二手房小区房价空间散点图</h3>
+            <div class="sub">颜色映射单位面积价格（元/㎡），呈现中心城区核心集聚与梯度衰减（脱敏静态展示）</div>
+          </div>
+          <button class="zoom-btn" onclick="openLb('assets/wuhan-price-spatial.png','武汉市 1,071 个住宅小区房价空间分布散点图')">放大</button>
+        </div>
+        <div class="fig-box" onclick="openLb('assets/wuhan-price-spatial.png','武汉市 1,071 个住宅小区房价空间分布散点图')">
+          <img src="assets/wuhan-price-spatial.png" alt="武汉市二手房小区房价空间分布散点图"/>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>单位面积价格核密度曲线图</h3>
+            <div class="sub">原始房价呈明显右偏特征，对数变换 log(Price) 后更符合线性回归误差项分布假设</div>
+          </div>
+          <button class="zoom-btn" onclick="openLb('assets/wuhan-price-density.png','武汉市二手房小区单位面积价格核密度分布')">放大</button>
+        </div>
+        <div class="fig-box" onclick="openLb('assets/wuhan-price-density.png','武汉市二手房小区单位面积价格核密度分布')">
+          <img src="assets/wuhan-price-density.png" alt="武汉市二手房小区单位面积价格核密度曲线图"/>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>主要变量描述性统计表（N = 1,071）</h3>
+          <div class="sub">来源：归档研究报告；物业费采用 IQR 截尾以缓解极端值对回归斜率的杠杆影响</div>
+        </div>
+      </div>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>变量名称</th><th class="num">样本量 N</th><th class="num">均值</th><th class="num">标准差</th><th class="num">最小值</th><th class="num">最大值</th></tr></thead>
+          <tbody>
+            <tr><td>单位面积价格（元/㎡）</td><td class="num">1,071</td><td class="num">14,789.707</td><td class="num">5,589.317</td><td class="num">3,000</td><td class="num">57,416</td></tr>
+            <tr><td>对数单位面积价格 log(Price)</td><td class="num">1,071</td><td class="num">9.533</td><td class="num">0.367</td><td class="num">8.007</td><td class="num">10.958</td></tr>
+            <tr><td>竣工年份</td><td class="num">1,071</td><td class="num">2,005.232</td><td class="num">8.688</td><td class="num">1,958</td><td class="num">2,023</td></tr>
+            <tr><td>绿化率（%）</td><td class="num">1,071</td><td class="num">30.507</td><td class="num">7.332</td><td class="num">10</td><td class="num">80</td></tr>
+            <tr><td>容积率</td><td class="num">1,071</td><td class="num">2.294</td><td class="num">1.190</td><td class="num">0.28</td><td class="num">9.95</td></tr>
+            <tr><td>截尾后物业费（元/㎡/月）</td><td class="num">1,071</td><td class="num">1.499</td><td class="num">0.897</td><td class="num">0.1</td><td class="num">4.9</td></tr>
+            <tr><td>总户数</td><td class="num">1,071</td><td class="num">755.924</td><td class="num">1,120.674</td><td class="num">3</td><td class="num">9,179</td></tr>
+            <tr><td>最近地铁站距离（米）</td><td class="num">1,071</td><td class="num">1,882.164</td><td class="num">2,331.370</td><td class="num">0</td><td class="num">26,451.047</td></tr>
+            <tr><td>最近地铁出入口距离（米）</td><td class="num">1,071</td><td class="num">2,241.481</td><td class="num">3,602.497</td><td class="num">0</td><td class="num">44,335.412</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODULE 02 -->
+  <main id="view-ols" class="view">
+    <section class="card sp">
+      <div class="card-head">
+        <div>
+          <h3>基准 OLS 特征价格模型设定</h3>
+          <div class="sub">连续解释变量经 z-score 标准化，距离变量经 log1p 变换，采用 HC0 稳健标准误处理潜在异方差</div>
+        </div>
+      </div>
+      <div class="formula">log(Price<sub>i</sub>) = β<sub>0</sub> + β<sub>1</sub> · Structure<sub>i</sub> + β<sub>2</sub> · Transit<sub>i</sub> + γ · District<sub>i</sub> + δ · BusinessArea<sub>i</sub> + ε<sub>i</sub></div>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>解释变量</th><th class="num">标准化系数</th><th class="num">HC0 稳健标准误</th><th class="num">t 统计量</th><th class="sig">显著性</th></tr></thead>
+          <tbody>
+            <tr><td>常数项 (Intercept)</td><td class="num">8.8347</td><td class="num">0.0179</td><td class="num">493.008</td><td class="sig">***</td></tr>
+            <tr><td>截尾后物业费</td><td class="num t-pos">+0.1243</td><td class="num">0.0156</td><td class="num">7.9531</td><td class="sig">***</td></tr>
+            <tr><td>产权年限</td><td class="num t-pos">+0.0715</td><td class="num">0.0094</td><td class="num">7.6275</td><td class="sig">***</td></tr>
+            <tr><td>绿化率</td><td class="num t-pos">+0.0444</td><td class="num">0.0118</td><td class="num">3.7652</td><td class="sig">***</td></tr>
+            <tr><td>容积率</td><td class="num t-neg">-0.0387</td><td class="num">0.0102</td><td class="num">-3.7903</td><td class="sig">***</td></tr>
+            <tr><td>竣工年份</td><td class="num t-pos">+0.0371</td><td class="num">0.0153</td><td class="num">2.4215</td><td class="sig">**</td></tr>
+            <tr><td>总建筑面积</td><td class="num t-pos">+0.0233</td><td class="num">0.0106</td><td class="num">2.1883</td><td class="sig">**</td></tr>
+            <tr><td>总户数</td><td class="num t-neg">-0.0168</td><td class="num">0.0086</td><td class="num">-1.9547</td><td class="sig">*</td></tr>
+            <tr style="background:#eef6f5"><td><strong>最近地铁站距离（对数）</strong></td><td class="num t-neg"><strong>-0.0433</strong></td><td class="num">0.0121</td><td class="num">-3.5838</td><td class="sig">***</td></tr>
+            <tr><td>最近地铁出入口距离（对数）</td><td class="num">-0.0081</td><td class="num">0.0154</td><td class="num">-0.5248</td><td class="sig">—</td></tr>
+            <tr><td>500 米地铁站数量</td><td class="num">0.0054</td><td class="num">0.0062</td><td class="num">0.8795</td><td class="sig">—</td></tr>
+            <tr><td>1000 米地铁站数量</td><td class="num">0.0136</td><td class="num">0.0099</td><td class="num">1.3709</td><td class="sig">—</td></tr>
+            <tr><td>2000 米地铁站数量</td><td class="num">0.0275</td><td class="num">0.0195</td><td class="num">1.4083</td><td class="sig">—</td></tr>
+            <tr><td>500 米地铁出入口数量</td><td class="num">-0.0103</td><td class="num">0.0076</td><td class="num">-1.3602</td><td class="sig">—</td></tr>
+            <tr><td>1000 米地铁出入口数量</td><td class="num">0.0032</td><td class="num">0.0109</td><td class="num">0.2939</td><td class="sig">—</td></tr>
+            <tr><td>2000 米地铁出入口数量</td><td class="num">-0.0121</td><td class="num">0.0166</td><td class="num">-0.7259</td><td class="sig">—</td></tr>
+            <tr><td>地区 / 商圈虚拟变量</td><td class="num" colspan="4">已控制 · 样本量 N = 1,071 · 基准 R² = 0.752561</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">注：* p &lt; 0.10，** p &lt; 0.05，*** p &lt; 0.01。连续变量经标准化处理，回归系数反映各因素变动一个标准差对应的对数房价边际关联。</div>
+    </section>
+  </main>
+
+  <!-- MODULE 03 -->
+  <main id="view-diag" class="view">
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>OLS 残差空间自相关检验（Moran's I）</h3>
+            <div class="sub">分别基于 KNN（k=12）与反距离（IDW）行标准化空间权重矩阵开展 999 次随机置换检验</div>
+          </div>
+        </div>
+        <div class="tscroll">
+          <table>
+            <thead><tr><th>权重矩阵</th><th>设定</th><th class="num">Moran's I</th><th class="num">正态近似 p</th><th class="num">999 次置换 p</th></tr></thead>
+            <tbody>
+              <tr><td>KNN</td><td>k = 12，行标准化</td><td class="num">0.023299</td><td class="num">0.0376</td><td class="num">0.027</td></tr>
+              <tr><td>IDW</td><td>反距离权重，行标准化</td><td class="num">0.007827</td><td class="num">0.0283</td><td class="num">0.027</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">残差在两种权重下均呈现统计显著但数值较弱的正空间自相关，说明地区与商圈虚拟变量已吸收了绝大部分空间异质性。</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>基准 OLS 与空间计量模型（SAR / SEM）适用性对照</h3>
+            <div class="sub">避免“为了用空间模型而用空间模型”，优先保证系数识别的数值稳健性</div>
+          </div>
+        </div>
+        <div class="tscroll">
+          <table>
+            <thead><tr><th>模型</th><th>项目角色</th><th>实证表现</th><th>最终处理</th></tr></thead>
+            <tbody>
+              <tr><td><strong>OLS + HC0</strong></td><td>基准特征价格模型</td><td>R² = 0.7526，核心系数方向稳健清晰</td><td><span class="pill good">主模型</span></td></tr>
+              <tr><td>SAR</td><td>空间滞后项检验</td><td>KNN / IDW 下出现异常系数与拟合下降</td><td><span class="pill warn">不采用</span></td></tr>
+              <tr><td>SEM</td><td>空间误差项检验</td><td>空间参数接近 1，部分系数与标准误不稳定</td><td><span class="pill warn">不采用</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">高维地区/商圈虚拟变量与空间权重矩阵存在识别重叠；保留 OLS+HC0 主模型并将 Moran's I 作为空间诊断是更稳健的统计取舍。</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>数据公开与复现边界说明</h3>
+      <div class="sub" style="margin-bottom:10px">严谨的数据伦理与研究可复核声明</div>
+      <ul class="hl risk">
+        <li><span class="ico">i</span><div><strong>脱敏展示：</strong>本报告页面仅公开脱敏后的研究设计、描述性统计、模型系数与汇总图表，不提供未经授权的底层房源平台原始记录、具体地址或可精确定位的经纬度数据。</div></li>
+        <li><span class="ico">i</span><div><strong>后续拓展方向：</strong>未来可补充学区、三甲医院、公园绿地等微观公共服务变量，并结合新开通地铁线路的时间节点构建面板数据，采用双重差分（DID）提升因果识别力度。</div></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>武汉市轨道交通可达性与住宅价格实证作品集 · 陈柯夫</span>
+    <span><a href="../../" style="color:inherit;text-decoration:none;border-bottom:1px dotted">← 返回陈柯夫个人主页</a></span>
+  </footer>
+</div>
+
+<div id="lb" onclick="if(event.target===this)closeLb()">
+  <div id="lb-bar"><strong id="lb-title"></strong><button onclick="closeLb()">关闭 ✕</button></div>
+  <img id="lb-img" src="" alt=""/>
+  <div id="lb-cap"></div>
+</div>
+
+<script>
+function switchView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+id));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openLb(src,title){
+  document.getElementById('lb-img').src=src;
+  document.getElementById('lb-title').textContent=title;
+  document.getElementById('lb-cap').textContent=title;
+  document.getElementById('lb').classList.add('open');
+}
+function closeLb(){document.getElementById('lb').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+</script>
+</body>
+</html>

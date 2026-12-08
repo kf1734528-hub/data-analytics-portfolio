@@ -32,6 +32,12 @@ data/private/
 data/raw/
 *.sqlite
 *.db
+陈柯夫-简历.pdf
+af1b8ed1fb4067e5a63533cc78b94452.jpg
+
+# Vite personal website build & deps
+my-personal-website/node_modules/
+my-personal-website/dist/
 
 
 **/*.quarto_ipynb

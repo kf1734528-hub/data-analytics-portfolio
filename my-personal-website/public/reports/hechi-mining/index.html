@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>广西河池矿产规划区块数据治理 | Executive Report</title>
+<style>
+:root{
+  --h1:#0f2922; --h2:#15803d;
+  --accent:#15803d; --accent2:#4ade80;
+  --bg:#f4f8f5; --card:#ffffff; --ink:#12241c; --muted:#566e62;
+  --line:#d5e6dc; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Inter","Segoe UI",system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.page{max-width:1180px;margin:0 auto;padding:28px 28px 48px}
+.hero{background:linear-gradient(120deg,var(--h1),var(--h2));color:#fff;border-radius:20px;padding:34px 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.28),transparent 70%);pointer-events:none}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:18px;position:relative;z-index:1}
+.logo{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;border:1px solid rgba(255,255,255,.25)}
+.brand small{opacity:.8;letter-spacing:.16em;text-transform:uppercase;font-size:11px;display:block}
+.brand strong{font-size:15px}
+.hero h1{font-size:31px;letter-spacing:-.5px;margin-bottom:10px;position:relative;z-index:1}
+.hero .lead{font-size:14px;opacity:.92;max-width:860px;margin-bottom:14px;position:relative;z-index:1}
+.hero .meta{display:flex;gap:24px;opacity:.88;font-size:13px;position:relative;z-index:1;flex-wrap:wrap}
+
+.nav-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:7px;margin:18px 0 22px;box-shadow:0 2px 10px rgba(21,128,61,.07);
+  position:sticky;top:12px;z-index:100;
+}
+.nav-pills{display:flex;gap:4px;flex-wrap:wrap}
+.nav-btn{border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:10px;cursor:pointer;transition:all .15s}
+.nav-btn:hover{background:var(--bg);color:var(--ink)}
+.nav-btn.active{background:linear-gradient(120deg,var(--h1),var(--h2));color:#fff}
+.nav-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ghost-link{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;font-family:inherit}
+.ghost-link:hover{color:var(--h2);border-color:#86efac}
+
+.view{display:none}
+.view.active{display:block;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:0 2px 10px rgba(21,128,61,.06)}
+.kpi .lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;font-weight:600}
+.kpi .val{font-size:27px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:var(--h1)}
+.kpi .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:6px;font-size:12px;color:var(--muted)}
+.pill{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill.good{background:rgba(21,128,61,.12);color:#15803d}
+.pill.up{background:rgba(15,41,34,.1);color:#0f2922}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.sp{margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 2px 10px rgba(21,128,61,.06)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.card h3{font-size:15.5px;font-weight:700;margin-bottom:4px;color:var(--h1)}
+.card .sub{font-size:12.5px;color:var(--muted)}
+
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:15px}
+.step b{display:inline-block;color:var(--h2);font-size:12px;letter-spacing:.1em;margin-bottom:6px}
+.step h4{font-size:14px;margin-bottom:6px;color:var(--h1)}
+.step p{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+.hl{list-style:none;display:flex;flex-direction:column;gap:11px;margin-top:10px}
+.hl li{display:flex;gap:10px;font-size:13.3px;align-items:flex-start;line-height:1.55}
+.hl .ico{flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;margin-top:1px}
+.hl.win .ico{background:#15803d}.hl.risk .ico{background:#0f2922}
+
+.note{background:#edf7f0;border-left:4px solid var(--h2);border-radius:10px;padding:12px 16px;font-size:13px;color:#204531;margin-top:14px}
+
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:10px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f7fbf8}
+.num{text-align:right}
+
+.fig-box{cursor:zoom-in;text-align:center;padding:6px 0}
+.fig-box img{max-width:100%;max-height:520px;height:auto;border-radius:10px;border:1px solid var(--line);display:inline-block}
+.zoom-btn{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.zoom-btn:hover{color:var(--h2);border-color:#86efac}
+
+#lb{display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,41,34,.92);padding:24px;flex-direction:column;align-items:center;justify-content:center}
+#lb.open{display:flex}
+#lb-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1180px;margin-bottom:12px;color:#fff}
+#lb-bar button{border:none;background:rgba(255,255,255,.16);color:#fff;padding:6px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+#lb img{max-width:94vw;max-height:80vh;background:#fff;border-radius:10px;padding:8px}
+#lb-cap{color:rgba(255,255,255,.85);font-size:13px;margin-top:10px;max-width:960px;text-align:center}
+
+footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:12px;flex-wrap:wrap;gap:8px}
+@media(max-width:920px){.kpis,.grid,.workflow{grid-template-columns:1fr}}
+@media print{.nav-strip,.zoom-btn{display:none !important}body{background:#fff}.view{display:block !important;margin-bottom:20px}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="brand">
+      <div class="logo">HC</div>
+      <div>
+        <small>GIS &amp; Spatial Data Governance Readout</small>
+        <strong>广西省河池市矿产规划项目 · 数据治理与空间核查</strong>
+      </div>
+    </div>
+    <h1>广西河池矿业规划区块空间与属性数据治理</h1>
+    <div class="lead">围绕导师科研项目中的多批次 SHP 空间要素、Excel 与 CSV 属性表，建立“文本规范化 → 精确匹配 → Python 相似度候选筛选 → 人工 T/F 复核 → ArcMap 空间坐标系核查”的数据治理闭环，完成 230 余个矿业区块数据的整理与规范化。</div>
+    <div class="meta">
+      <span>参与角色：导师科研项目组成员（陈柯夫）</span>
+      <span>项目周期：2026-09 – 2026-12</span>
+      <span>技术栈：ArcGIS / ArcMap 10.8 · ArcPy · Python · 模糊匹配 · 属性标准化</span>
+    </div>
+  </header>
+
+  <nav class="nav-strip">
+    <div class="nav-pills">
+      <button class="nav-btn active" data-view="overview" onclick="switchView('overview')">治理总览</button>
+      <button class="nav-btn" data-view="workflow" onclick="switchView('workflow')">01 匹配与质控流程</button>
+      <button class="nav-btn" data-view="method" onclick="switchView('method')">02 ArcMap 与 Python 方法</button>
+    </div>
+    <div class="nav-actions">
+      <a class="ghost-link" href="../../">← 返回陈柯夫主页</a>
+      <button type="button" class="ghost-link" onclick="window.print()">打印 / PDF</button>
+    </div>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <main id="view-overview" class="view active">
+    <section class="kpis">
+      <div class="kpi">
+        <div class="lbl">矿业区块核对规模</div>
+        <div class="val">230+</div>
+        <div class="row"><span>全部区块名称核对成功</span><span class="pill good">已完成</span></div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">规范化精确匹配</div>
+        <div class="val">182 条</div>
+        <div class="row"><span>现存核查报告阶段记录</span><span class="pill up">SHP ↔ CSV</span></div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">模糊候选人工通过</div>
+        <div class="val">44 条</div>
+        <div class="row"><span>相似度筛选 + T/F 复核</span><span class="pill good">人机协同</span></div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">本人负责部分进度</div>
+        <div class="val">100%</div>
+        <div class="row"><span>空间图斑与属性标准化</span><span class="pill good">项目确认</span></div>
+      </div>
+    </section>
+
+    <section class="card sp">
+      <div class="card-head">
+        <div>
+          <h3>脱敏过程实景：ArcMap 空间处理环境与模糊匹配核对表</h3>
+          <div class="sub">左侧为经遮蔽的 ArcMap 地图窗口，右侧为经遮蔽的候选核对表，保留相似度分值与人工核验 T/F 标记</div>
+        </div>
+        <button class="zoom-btn" onclick="openLb('assets/hechi-match-review.jpg','ArcMap 空间处理环境与模糊匹配人工核对表（脱敏截图）')">放大查看</button>
+      </div>
+      <div class="fig-box" onclick="openLb('assets/hechi-match-review.jpg','ArcMap 空间处理环境与模糊匹配人工核对表（脱敏截图）')">
+        <img src="assets/hechi-match-review.jpg" alt="ArcMap 与模糊匹配核对表脱敏过程截图"/>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>核心治理职责与交付成果</h3>
+        <div class="sub">针对多源异构地理与业务表格的三大痛点逐项治理</div>
+        <ul class="hl win">
+          <li><span class="ico">✓</span><div><strong>多源异构数据匹配：</strong>整合多批次 SHP、Excel 与 CSV 数据，针对区块名称空白、别名与写法不一致问题，通过 Python 模糊查找生成候选并结合人工核验排查重复与遗漏。</div></li>
+          <li><span class="ico">✓</span><div><strong>属性字段批量标准化：</strong>借助 Python 脚本辅助批量更新属性表字段，完成 KSMC 名称标准化及区块面积、开采主矿种、设置类型等核心业务字段核对与更新。</div></li>
+          <li><span class="ico">✓</span><div><strong>空间图斑与坐标系核查：</strong>在 ArcMap 10.8 中开展图斑叠加检查与几何质量排查，定位并处理坐标系不一致引起的位置异常，确保空间要素与属性记录严格对齐。</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>质量控制与数据保密边界</h3>
+        <div class="sub">科研项目数据的合规展示与可信审核机制</div>
+        <ul class="hl risk">
+          <li><span class="ico">!</span><div><strong>不依赖纯自动模糊写入：</strong>字符串相似度仅用于缩小人工审查范围，最终关联是否生效一律以人工核对标记（<code>T</code> 通过 / <code>F</code> 驳回）为准，杜绝误匹配污染正式空间表。</div></li>
+          <li><span class="ico">!</span><div><strong>严格脱敏与权限合规：</strong>本作品集不公开导师科研项目的原始 SHP 矢量文件、Excel/CSV 业务表、逐条区块名称或要素标识，仅展示经脱敏的治理方法与阶段汇总指标。</div></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- WORKFLOW -->
+  <main id="view-workflow" class="view">
+    <section class="card sp">
+      <div class="card-head">
+        <div>
+          <h3>四步空间与属性数据治理工作流</h3>
+          <div class="sub">先精确匹配降噪，再人机协同处理长尾异构名称，最后统一写回空间属性表</div>
+        </div>
+      </div>
+      <div class="workflow">
+        <div class="step"><b>01 · 要素盘点</b><h4>空间与属性表对齐</h4><p>在 ArcMap 10.8 环境中盘点 SHP 空间要素（228 要素）与 CSV/Excel 业务清单（230 有效名称），明确关联主键与待更新字段。</p></div>
+        <div class="step"><b>02 · 规范精配</b><h4>清洗与精确匹配</h4><p>去除不可见空白与符号差异，优先完成规范化精确匹配（阶段报告记录 182 条），隔离未匹配与重复记录。</p></div>
+        <div class="step"><b>03 · 模糊核验</b><h4>候选排序 + T/F 审核</h4><p>基于字符串相似度为未匹配名称生成候选清单并按分值排序，逐条人工复核并标记 T/F（44 条候选审核通过）。</p></div>
+        <div class="step"><b>04 · 标准化入库</b><h4>属性更新与坐标核查</h4><p>完成 KSMC 名称、面积、主矿种与设置类型批量更新，核查投影坐标系一致性，实现 230+ 区块全部核对成功。</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>阶段核查与质量控制指标一览</h3>
+          <div class="sub">阶段核查表记录的过程指标与最终完成状态说明</div>
+        </div>
+      </div>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>核查维度</th><th class="num">记录规模</th><th>核验机制与口径说明</th></tr></thead>
+          <tbody>
+            <tr><td>CSV 业务表有效区块名称</td><td class="num">230 条</td><td>来源自阶段汇总核查报告，经空值与格式清理</td></tr>
+            <tr><td>SHP 空间矢量要素</td><td class="num">228 个</td><td>ArcMap 10.8 图层要素检查与几何有效性核对</td></tr>
+            <tr><td>精确匹配记录</td><td class="num">182 条</td><td>文本规范化后完全一致的直接关联记录</td></tr>
+            <tr><td>模糊匹配人工核验通过</td><td class="num">44 条</td><td>相似度算法生成候选，经人工审查标记 <code>T</code> 后确认</td></tr>
+            <tr><td>最终区块核对完成情况</td><td class="num">230+ (100%)</td><td>项目过程中逐条复核并补齐遗漏，项目参与者确认全部完成</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- METHOD -->
+  <main id="view-method" class="view">
+    <section class="card sp">
+      <div class="card-head">
+        <div>
+          <h3>ArcMap 10.8 × Python（ArcPy）工程实践思路</h3>
+          <div class="sub">结合 GIS 桌面环境交互式查图与 Python 脚本批量处理的优势，兼顾效率与空间准确性</div>
+        </div>
+      </div>
+      <ul class="hl win">
+        <li><span class="ico">1</span><div><strong>空间与表格统一读取：</strong>利用 ArcPy 游标读取 SHP 要素类属性表，并与多批次 Excel/CSV 清单建立内存索引字典。</div></li>
+        <li><span class="ico">2</span><div><strong>名称清洗与分级匹配：</strong>先统一去空格、全半角与括号格式执行精确匹配；对未命中记录计算字符串相似度并输出 Top-K 候选表。</div></li>
+        <li><span class="ico">3</span><div><strong>人工审核隔离层：</strong>将候选匹配结果导出为核对表，仅当人工审核列标记为 <code>T</code> 时才允许进入属性回写流程，避免低阈值误匹配。</div></li>
+        <li><span class="ico">4</span><div><strong>批量属性标准化与质检：</strong>按确认映射关系批量更新 KSMC 名称、区块面积、开采主矿种、设置类型等字段，并检查空值、重名与几何/坐标系异常。</div></li>
+      </ul>
+      <div class="note">方法说明：项目实际作业主要在 ArcMap 10.8 内置 Python 窗口中迭代执行，以上流程总结了核心数据处理逻辑与质量控制机制；出于科研数据保密要求，不公开含原始路径与要素数据的脚本文件。</div>
+    </section>
+  </main>
+
+  <footer>
+    <span>广西河池矿产规划区块数据治理作品集 · 陈柯夫</span>
+    <span><a href="../../" style="color:inherit;text-decoration:none;border-bottom:1px dotted">← 返回陈柯夫个人主页</a></span>
+  </footer>
+</div>
+
+<div id="lb" onclick="if(event.target===this)closeLb()">
+  <div id="lb-bar"><strong id="lb-title"></strong><button onclick="closeLb()">关闭 ✕</button></div>
+  <img id="lb-img" src="" alt=""/>
+  <div id="lb-cap"></div>
+</div>
+
+<script>
+function switchView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+id));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openLb(src,title){
+  document.getElementById('lb-img').src=src;
+  document.getElementById('lb-title').textContent=title;
+  document.getElementById('lb-cap').textContent=title;
+  document.getElementById('lb').classList.add('open');
+}
+function closeLb(){document.getElementById('lb').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+</script>
+</body>
+</html>
