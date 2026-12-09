@@ -411,7 +411,7 @@ document.querySelector('#app').innerHTML = `
     <h2>Find me online,<br>let’s connect</h2>
     <p>
       <span class="contact-line">欢迎在 <a class="social" href="https://github.com/kf1734528-hub" target="_blank" rel="noopener noreferrer"><span class="social-pill twitter">GitHub @kf1734528-hub</span></a> 查看代码与项目仓库，</span>
-      <span class="contact-line">也可以发邮件至 <a class="social" href="mailto:kf1734528@gmail.com"><span class="social-pill email">kf1734528@gmail.com</span></a> 与我联系。</span>
+      <span class="contact-line">也可以发邮件至 <a class="social" href="mailto:794341517@qq.com"><span class="social-pill email">794341517@qq.com</span></a> 与我联系。</span>
     </p>
   </footer>
 
